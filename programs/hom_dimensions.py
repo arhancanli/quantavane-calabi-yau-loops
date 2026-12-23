@@ -1,4 +1,4 @@
-"""Program 3: the numbers N = dim Hom^*(O, gO) of Theorem 3.
+"""Program 3: the numbers N = dim Hom^*(O, gO) of Theorem 15.
 
   part 1   N_k = dim Hom^*(O, (TL)^k O) = coefficient of t^k in prod(1 + t^w) / prod(1 - t^d), and the same with signs, which must be
            c_k = coefficient of t^k in prod(1 - t^w) / prod(1 - t^d) = (1-t)^4 / q(t);

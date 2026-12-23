@@ -8,12 +8,12 @@ smooth complete intersection Y.  A brane charge is a vector (x0, x1, x2, x3) of 
   L(x) = exp(h) x                                tensor product with O(1)
   b = T L
 
-For each of the seven families of Theorem 1: the word w of Table 1 fixes four basis vectors, so it acts as 1 on all charges, and the
+For each of the seven families of Theorem 3: the word w of Table 1 fixes four basis vectors, so it acts as 1 on all charges, and the
 charges O and gO are independent with chi(O, gO) = 0.
 For all 14 families: the order of b modulo sign, chi(O, O(k)) = number of sections of O(k) for 1 <= k <= 12 computed from the
 degrees and weights of Y, and chi(O, b^k O) = -(coefficient of t^k in the inverse of the Hilbert series).
 Controls, where the test has to fail: the word of one family with the numbers (kappa, c2.h) of at least ten of the 13 other families
-(it can hold by accident where a power of b in the word is 1 or -1, and for the seven families of Theorem 2 only there); the numbers of the
+(it can hold by accident where a power of b in the word is 1 or -1, and for the seven families of Theorem 10(a) only there); the numbers of the
 right family with kappa replaced by kappa + 1; the loop [a, b a b^-1].
 
 Python 3.9 or newer, no packages.  Last line: RESULT ALL CHECKS PASSED

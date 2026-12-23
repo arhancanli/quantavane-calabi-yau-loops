@@ -3,6 +3,3 @@ __pycache__/
 *.log
 *.aux
 *.out
-.claude-flow/
-.swarm/
-ruvector.db

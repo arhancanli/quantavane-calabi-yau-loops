@@ -3,7 +3,7 @@
 Input: only the exponents of the 14 hypergeometric equations, as the characteristic polynomial q of the monodromy b at the
 third point.  A and B are the companion matrices of f = (x-1)^4 and q, a = A^-1 B is the conifold monodromy and b = B.
 
-For each of the seven families of Theorem 1:
+For each of the seven families of Theorem 3:
   - a - 1 has rank one: a(x) = x + phi(x) v, with phi the last coordinate;
   - the numbers c_k = phi(b^k v) are the coefficients of (1-t)^4/q(t)  (Lemma 1), for -12 <= k <= 12;
   - phi(gv) = 0 and phi(g^-1 v) = 0 for the element g of Table 1, and v, gv are linearly independent;
@@ -13,7 +13,7 @@ For each of the seven families of Theorem 1:
 Controls, where the test has to fail:
   - each word with one exponent changed by 1 is not the identity;
   - a search over g = b^k, g = b^k a^j b^l and g = b^k a^j b^l a^i b^m (|k|, |l|, |m| <= 6, or <= 3 for the last form, |i|, |j| <= 3)
-    finds orthogonal pairs v, gv in all seven families of Theorem 1 and none in the seven families of Theorem 2.
+    finds orthogonal pairs v, gv in all seven families of Theorem 3 and none in the seven families of Theorem 10(a).
 
 Python 3.9 or newer, no packages.  Last line: RESULT ALL CHECKS PASSED
 """

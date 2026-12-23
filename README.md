@@ -5,7 +5,7 @@
 Raman and Vafa ([2405.11611](https://arxiv.org/abs/2405.11611)) conjecture that the marked moduli space of a theory of quantum gravity is contractible: it has no holes. A point of this space is a vacuum together with a choice of names for its observables. For type IIB string theory on a Calabi-Yau threefold X they take the names to be a basis of the charge lattice H³(X,ℤ) modulo torsion. We compute this space for the 14 families with one parameter and hypergeometric periods.
 
 **Scope first.**
-- The conjecture itself is not refuted. It speaks of observables in general, and its authors expect observables on which the duality group acts faithfully. The result says that in seven examples the charges are not enough.
+- This does not decide the conjecture itself. The conjecture speaks of observables in general, and its authors expect observables on which the duality group acts faithfully. The result says that in seven examples the charges are not enough.
 - We prove nothing about which observables quantum gravity provides.
 - Only the vector multiplet moduli space of these one-parameter families is treated.
 - That non-trivial relations exist in the seven monodromy groups was known (Singh and Venkataramana, Singh, Brav and Thomas). Explicit relations were known for five of them, and for three families our word is theirs. The consequence for marked moduli spaces is new, as far as we know.
@@ -13,7 +13,7 @@ Raman and Vafa ([2405.11611](https://arxiv.org/abs/2405.11611)) conjecture that 
 ## Results
 **Theorem 3.** For the seven families whose monodromy group has finite index in Sp(4,ℤ), the space marked by bases of H³(X,ℤ) modulo torsion is a surface whose fundamental group is free of infinite rank. So it is not contractible. This holds for bases and for bases up to sign, and with the point of finite monodromy filled in or not.
 
-The reason: go round the conifold point along two different paths a and gag⁻¹ such that the two massless charges v and gv are mutually local, ⟨v,gv⟩ = 0. The two monodromies commute on all charges, but the loops do not commute in the fundamental group, which is a free product. So w = [a, gag⁻¹] is a loop that acts trivially on all charges and cannot be contracted.
+The reason: go round the conifold point along two different paths a and gag⁻¹ such that the two massless charges v and gv are mutually local, ⟨v,gv⟩ = 0. The two monodromies commute on all charges, but the loops do not commute in the fundamental group, which is a free product. So w = [a, gag⁻¹] is a loop that acts trivially on H³(X,ℤ) modulo torsion and cannot be contracted.
 
 | exponents | mirror Y | g |
 |---|---|---|
@@ -29,7 +29,7 @@ Here a is the loop round the conifold point and b the loop round the third speci
 
 **Proposition 14.** Marking also the even cohomology and all torsion classes does not change this.
 
-**Theorem 10.** For the other seven families results of Brav and Thomas imply that the space is a disc, if bases are taken up to sign and points of finite monodromy are filled in. So under these conventions the space is contractible if and only if no two different conifold charges are mutually local.
+**Theorem 10.** For the other seven families results of Brav and Thomas imply that the space is a disc, if bases are taken up to sign and points of finite monodromy are filled in. So under these conventions the space is contractible if and only if no two conifold charges u ≠ ±u′ are mutually local.
 
 **Theorem 15.** On the derived category of the mirror threefold Y the seven loops w act trivially on all charges, but not as the identity and not as a shift.
 
