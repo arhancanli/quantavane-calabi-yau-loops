@@ -1,0 +1,416 @@
+\documentclass[11pt]{article}
+\usepackage[a4paper,margin=2.5cm]{geometry}
+\usepackage{amsmath,amssymb,amsthm,booktabs}
+\usepackage[hidelinks]{hyperref}
+\newtheorem{theorem}{Theorem}\newtheorem{lemma}[theorem]{Lemma}\newtheorem{prop}[theorem]{Proposition}\newtheorem{cor}[theorem]{Corollary}
+\theoremstyle{definition}\newtheorem{definition}[theorem]{Definition}
+\theoremstyle{remark}\newtheorem{remark}[theorem]{Remark}
+\newcommand{\Z}{\mathbb Z}\newcommand{\Q}{\mathbb Q}\newcommand{\C}{\mathbb C}\newcommand{\PP}{\mathbb P}
+\newcommand{\M}{\mathcal M}\newcommand{\Mh}{\widehat{\mathcal M}}\newcommand{\OO}{\mathcal O}\newcommand{\T}{\mathsf T}\newcommand{\LL}{\mathsf L}
+\newcommand{\sm}{\setminus}\newcommand{\Sp}{\mathrm{Sp}}\newcommand{\Hom}{\mathrm{Hom}}\newcommand{\RHom}{\mathrm{RHom}}\newcommand{\RG}{\mathrm{R}\Gamma}
+\newcommand{\Tor}{\mathrm{Tor}}\newcommand{\Knum}{K_{\mathrm{num}}}\newcommand{\re}{\rho_\varepsilon}\newcommand{\pair}[2]{\langle #1,#2\rangle}
+\newcommand{\orb}{\mathrm{orb}}\newcommand{\tors}{\mathrm{Tors}}
+\emergencystretch=1.5em
+\title{Loops of Calabi--Yau vacua that no charge detects\\[4pt]\large Commuting conifold monodromies and the marked moduli spaces\\of seven one-parameter families}
+\author{Arhan Canli\\[2pt]\small Quantavane\\\small\texttt{arhan@quantavane.com}}
+\date{Preprint, version 1.0, 23 December 2026}
+\begin{document}
+\maketitle
+
+\begin{abstract}
+Raman and Vafa conjecture that the marked moduli space of a consistent theory of quantum gravity is contractible. For type IIB string theory on a Calabi--Yau threefold $X$ they take a marking to be a basis of $H^3(X,\Z)$ modulo torsion. We study the 14 one-parameter families with hypergeometric periods. For the seven whose monodromy group has finite index in $\Sp(4,\Z)$ we show that the vector multiplet moduli space marked in this way has a free fundamental group of infinite rank, so it is not contractible. The reason is that two different charges in the monodromy orbit of the conifold charge are mutually local: the two monodromies commute on all charges, but not as loops. We give an explicit loop for each family, with a check by hand. Marking the even cohomology and the torsion as well does not change the result. For the other seven families, results of Brav and Thomas imply that the space, with bases taken up to sign and points of finite monodromy filled in, is a disc.
+
+So for the first seven families the conjecture requires observables beyond the charges, on which the full orbifold fundamental group acts faithfully. Raman and Vafa expect such observables in general, from completeness of the spectrum. We show that the explicit loops act non-trivially on the derived category of the mirror threefold. Whether the full group acts faithfully there is open, as far as we know. The paper has not been peer reviewed.
+\end{abstract}
+
+\section{Introduction}\label{intro}
+\subsection{The question}
+A string vacuum often comes in a continuous family. The parameter space $\M$ of such a family can have holes: if one goes round a closed loop in $\M$, the vacuum returns, but the names of the charges are permuted. This is a duality, or a monodromy. A \emph{marking} fixes the names. The \emph{marked moduli space} $\Mh$ consists of vacua together with a marking, and it covers $\M$. For type IIB strings in ten dimensions $\M$ is the quotient of the upper half-plane by the modular group, and $\Mh$ is the half-plane itself.
+
+Raman and Vafa \cite{RV} proposed that this is a general feature of quantum gravity (Conjecture~1 in Section~1 there): ``The space $\Mh$ is contractible.'' Delgado, van de Heisteeg, Raman, Torres, Vafa and Xu \cite{D} state it again as Conjecture~2.1 and use it to study duality groups. The conjecture says that $\Mh$ has no holes of any kind.
+
+Everything depends on what is marked. For a Calabi--Yau threefold $X$ the definition in Section~2.2 of \cite{RV} is explicit: ``a marking is a choice of basis for'' the lattice $H^3(X,\Z)/\tors$. In type IIB string theory on $X$ this is the lattice of electric and magnetic charges of the four-dimensional theory, and $\Mh$ is the marked vector multiplet moduli space. The full moduli space has also a hypermultiplet factor, which we do not discuss.
+
+We ask whether this space is contractible in the simplest examples: the 14 families of Calabi--Yau threefolds with one complex structure parameter whose periods satisfy a hypergeometric equation \cite{DM}. They are the examples in Table~2 of \cite{D}.
+
+\subsection{The result}
+\textbf{Theorem~\ref{main}} (Section~\ref{seven}). \emph{For seven of the 14 families the space marked by bases of $H^3(X,\Z)/\tors$ is a surface whose fundamental group is free of infinite rank.} In particular it is not contractible, and not even simply connected. The seven families are those whose monodromy group has finite index in $\Sp(4,\Z)$; the proof does not use this fact. For each family we give an explicit loop.
+
+\textbf{Theorem~\ref{thin}} (Section~\ref{other}). For the other seven families, with bases up to sign and with the point of finite monodromy filled in, results of Brav and Thomas \cite{BT} give the opposite: the space is a disc. Together: the space is contractible if and only if no two different conifold charges are mutually local.
+
+\textbf{Proposition~\ref{all}} (Section~\ref{even}). Marking also the even cohomology of $X$ and all torsion classes does not help.
+
+\textbf{Theorem~\ref{cat}} (Section~\ref{branes}). The explicit loops are not invisible to everything. The corresponding elements in the group of autoequivalences of the derived category $D^b(Y)$ of the mirror threefold act as the identity on all brane charges, but they are not the identity, and not a shift.
+
+\subsection{The idea}
+At a conifold point a particle with some charge $v$ becomes massless. The monodromy round this point is the shear $x\mapsto x\pm\pair vx\,v$. Go round the conifold point along another path, and the charge is $gv$ for some element $g$ of the monodromy group, and the shear is $x\mapsto x\pm\pair{gv}x\,gv$. If $\pair v{gv}=0$, the two charges are mutually local, and the two shears commute.
+
+The loops themselves do not commute. The moduli space is a sphere with three special points. Its fundamental group is a free product $\Z*\Z_n$ or $\Z*\Z$, in which two elements commute only for trivial reasons. So the commutator of the two loops is a loop that cannot be contracted, and every charge returns to itself along it. Everything else is a computation: one has to find $g$ with $\pair v{gv}=0$. In seven families this is possible, and in the other seven it is not.
+
+\subsection{What the authors of the conjecture say about faithful actions}\label{say}
+The conjecture is not a statement about the charge lattice alone, and its authors say so. We collect the passages that matter here.
+
+In \cite{RV} the general definition (Definition~2.1) speaks of a basis of observables. Section~7 there argues from completeness of the spectrum that ``there should always exist objects transforming in a faithful representation of the duality group''. Then a choice of basis leads to the universal cover of $\M$. Footnote~8 distinguishes the Torelli space (marked, as above) from the Teichm\"uller space (the universal cover); it says that the Hodge completions of the two are identical and that the difference does not matter there. For theories with eight supercharges the argument in Section~4 of \cite{RV} uses results of Liu and Shen \cite{LS}; see Section~\ref{ls}.
+
+In \cite{D}, Section~2.2.1, the marked moduli space ``is not defined to be the universal covering space'', and the authors write that the identification of the two rests on objects that transform faithfully under the duality group. In the context of the conjecture they expect that the charged spectrum of a consistent theory transforms faithfully (Section~2.3). In Section~2.3.2 they state that ``there exists a codimension-2 duality vortex for each element of'' $\pi_1^{\orb}(\M)$. They use these vortices as labels for hypermultiplets, where there is, in their words, ``no charge lattice to speak of'' (Section~3.3).
+
+So the authors expect faithful objects in general. What we add is this: for seven of the 14 families the gauge charges do not supply them.
+
+\subsection{What follows for the conjecture}\label{either}
+For these seven families the marked moduli space conjecture does not hold if the marking is a basis of $H^3(X,\Z)/\tors$, as in \cite[Section~2.2]{RV}. It can hold only if the marking includes further observables on which the whole group $\pi_1^{\orb}(\M)$, a free product $\Z*\Z_n$ or $\Z*\Z$, acts faithfully. Raman and Vafa expect such objects in general, from completeness of the spectrum; our result is that here the gauge charges are not enough. In particular equation (2.5) of \cite{D} does not hold with the duality group taken to be the group of their Table~2 (Proposition~\ref{T}).
+
+We do not decide which observables quantum gravity provides. Section~\ref{conj} explains what cannot help and what could.
+
+\section{The families and their marked moduli spaces}\label{setup}
+\subsection{Hypergeometric monodromy}
+Each of the 14 families is a family of Calabi--Yau threefolds $X_z$ with $h^{2,1}=1$ over a sphere with three points removed, $\M^\circ=\PP^1\sm\{\text{3 points}\}$. The three points are the large complex structure point, the conifold point and a third point. The periods satisfy a hypergeometric equation with exponents $(0,0,0,0)$ at the first point and $(\alpha_1,\dots,\alpha_4)$ at the third.
+
+Let $F$ be the fundamental group of $\M^\circ$. It is free on two generators: a loop $a$ round the conifold point and a loop $b$ round the third point, chosen such that $ba^{-1}$ is a loop round the large complex structure point. By a theorem of Levelt (\cite{L}, see \cite[Section~3]{BH}) the monodromy representation $\rho$ on $H^3(X_z,\C)$ is, in a suitable basis,
+\begin{equation}\label{rho}
+\rho(b)=B,\qquad \rho(a)=A^{-1}B,
+\end{equation}
+where $A$ and $B$ are the companion matrices of
+\[ f(x)=(x-1)^4,\qquad q(x)=\prod_{j=1}^4(x-e^{2\pi i\alpha_j}). \]
+The representation preserves the intersection form $\pair{\,}{}$, which is symplectic and non-degenerate. All polynomials $q$ here have integer coefficients, $q(0)=1$, and are palindromic: $x^4q(1/x)=q(x)$. The kernel of $\rho$ depends only on the complex representation, so for our question the integral lattice inside $H^3(X_z,\C)$ does not matter.
+
+Write $\Z^4=\Z[x]/(q)$, so that $b$ is multiplication by $x$. The matrices $A$ and $B$ agree in the first three columns. Hence
+\begin{equation}\label{shear}
+a(u)=u+\phi(u)\,v,\qquad \phi(u)=\text{coefficient of }x^3\text{ in }u,\qquad v=\frac{f(x)-q(x)}x .
+\end{equation}
+(The last column of $B$ minus that of $A$ is $f-q$, a polynomial of degree at most 3 without constant term, and $A^{-1}$ divides such a polynomial by $x$.) In particular $\phi(v)=0$. The vector $v$ is, up to a factor, the charge that becomes massless at the conifold point. We call the vectors $\pm\rho(g)v$, $g\in F$, the \emph{conifold charges}. Two charges $u,u'$ are \emph{mutually local} if $\pair u{u'}=0$.
+
+\begin{lemma}\label{coef}
+{\rm(a)} There is $c\ne0$ with $\phi(u)=c\pair vu$ for all $u$.\\
+{\rm(b)} Let $c_k=\phi(b^kv)$. Then $c_0=0$, $c_{-k}=-c_k$, and for $k\ge1$ the number $c_k$ is the coefficient of $t^k$ in the power series $(1-t)^4/q(t)$.
+\end{lemma}
+\begin{proof}
+(a) As $a$ preserves the form and $\pair vv=0$, we have $0=\pair{au}{au'}-\pair u{u'}=\phi(u)\pair v{u'}-\phi(u')\pair v{u}$ for all $u,u'$. So $\phi$ is a multiple of $\pair v{\cdot}$, and not zero because $a\ne1$.
+
+(b) By (a), $c_{-k}=c\pair v{b^{-k}v}=c\pair{b^kv}v=-c_k$. Let $k\ge1$. In $\Z[x]/(q)$ we have $b^kv=x^{k-1}(f-q)=x^{k-1}f$. For a polynomial $p$, the coefficient of $x^3$ in the remainder of $p$ modulo $q$ is the coefficient of $x^{-1}$ in the expansion of $p/q$ at $x=\infty$. So $c_k$ is the coefficient of $x^{-k}$ in $f/q$. With $t=1/x$ we get $f/q=(1-t)^4/q(t)$, because $f$ and $q$ are palindromic.
+\end{proof}
+
+\subsection{The marked space}\label{marked}
+Let $\Lambda_z=H^3(X_z,\Z)/\tors$. We consider two conventions $\varepsilon$: a marking is a basis of $\Lambda_z$, or a basis up to a common sign. (The sign exchanges all particles with their antiparticles, and it can come from an automorphism of $X_z$.) Write $\re$ for $\rho$ in the first case, and for $\rho$ modulo $\pm1$ in the second.
+
+The pairs $(z,m)$ of a point $z\in\M^\circ$ and a marking $m$ of $\Lambda_z$ form a covering of $\M^\circ$. Let $\Mh^\circ$ be a connected component. It is the covering that belongs to the subgroup $\ker\re\subset F$, so
+\begin{equation}\label{open}
+\pi_1(\Mh^\circ)=K^\circ:=\ker\big(\re:F\to\Sp(4)\text{ or }\Sp(4)/\pm1\big).
+\end{equation}
+
+Let $n$ be the order of $\re(b)$ if this is finite, and $n=0$ if it is infinite. If $n>0$, the third point has finite monodromy. It is at finite distance in the Hodge metric, and it is natural to fill it in: this is what the Hodge completion does, and footnote~10 of \cite{RV} calls the completion the ``true'' marked moduli space. Over a small punctured disc round the third point $\Mh^\circ$ is a union of punctured discs, each an $n$-sheeted covering. Let $\Mh$ be the space with the centres of all these discs added; if $n=0$ let $\Mh=\Mh^\circ$. Put
+\begin{equation}\label{P}
+P=\langle a,b\mid b^n=1\rangle=\begin{cases}\Z*\Z_n&\text{if }n>0,\\ \Z*\Z&\text{if }n=0.\end{cases}
+\end{equation}
+This is the orbifold fundamental group $\pi_1^{\orb}(\M)$ of the moduli space with the third point included as a point of order $n$.
+
+\begin{lemma}\label{pi1}
+$\Mh$ is a connected non-compact surface, and $\pi_1(\Mh)=K:=\ker(\re:P\to\Sp(4)\text{ or }\Sp(4)/\pm1)$. So $\Mh$ is contractible if and only if $K$ is trivial, and then it is homeomorphic to a disc.
+\end{lemma}
+\begin{proof}
+Let $n>0$. The loops round the punctures of $\Mh^\circ$ over the third point are the conjugates $hb^{\pm n}h^{-1}$, $h\in F$; they lie in $K^\circ$. Filling in the punctures divides $\pi_1(\Mh^\circ)=K^\circ$ by the normal subgroup $N$ that they generate, and $N$ is the normal closure of $b^n$ in $F$. So $\pi_1(\Mh)=K^\circ/N$, and this is the kernel of $\re$ on $F/N=P$. The surface is not compact, because it has punctures over the conifold point. A simply connected non-compact surface is homeomorphic to a disc.
+\end{proof}
+
+\begin{table}[t]\centering\small
+\caption{The seven families of Theorem~\ref{main}. $Y$ is a smooth complete intersection in a weighted projective space, and $X$ is its mirror. The order of $b$ modulo sign is $n_\pm$; for the fifth family the order of $b$ itself is 10, for the others both orders are equal. The last column is $N=\dim\Hom^*(\OO,g\OO)$, see Theorem~\ref{cat}.}\label{tab}\smallskip
+\begin{tabular}{@{}lllclc@{}}
+\toprule
+exponents $\alpha$ & $Y$ & polynomial $q(x)$ & $n_\pm$ & element $g$ & $N$\\
+\midrule
+$\frac16,\frac13,\frac23,\frac56$ & $X_6\subset\PP(1^4,2)$ & $x^4+x^2+1$ & 6 & $b^3$ & 8\\[3pt]
+$\frac16,\frac16,\frac56,\frac56$ & $X_{6,6}\subset\PP(1^2,2^2,3^2)$ & $(x^2-x+1)^2$ & $\infty$ & $b^5$ & 8\\[3pt]
+$\frac16,\frac14,\frac34,\frac56$ & $X_{4,6}\subset\PP(1^3,2^2,3)$ & $(x^2+1)(x^2-x+1)$ & 12 & $b^6$ & 16\\[3pt]
+$\frac14,\frac13,\frac23,\frac34$ & $X_{3,4}\subset\PP(1^5,2)$ & $(x^2+1)(x^2+x+1)$ & 12 & $b^6$ & 32\\[3pt]
+$\frac1{10},\frac3{10},\frac7{10},\frac9{10}$ & $X_{10}\subset\PP(1^3,2,5)$ & $x^4-x^3+x^2-x+1$ & 5 & $b^{-1}ab^2ab^{-1}$ & $\ge18$\\[3pt]
+$\frac14,\frac14,\frac34,\frac34$ & $X_{4,4}\subset\PP(1^4,2^2)$ & $(x^2+1)^2$ & $\infty$ & $b^3a^{-1}b^5$ & $\ge208$\\[3pt]
+$\frac13,\frac13,\frac23,\frac23$ & $X_{3,3}\subset\PP^5$ & $(x^2+x+1)^2$ & $\infty$ & $b^{-1}ab^4$ & $\ge140$\\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\section{Seven families with holes}\label{seven}
+\begin{theorem}\label{main}
+Consider one of the seven families of Table~\ref{tab}. Take markings to be bases of $H^3(X_z,\Z)/\tors$, or such bases up to sign; and let the third point be filled in or not. In all these cases every component of the marked moduli space is a connected non-compact surface whose fundamental group is free of infinite rank. In particular it is not contractible.
+
+With $g$ from Table~\ref{tab}, the loop
+\begin{equation}\label{w}
+w=[a,\,gag^{-1}]=a\cdot gag^{-1}\cdot a^{-1}\cdot ga^{-1}g^{-1}
+\end{equation}
+acts as the identity on $H^3(X_z,\Z)/\tors$ and is not contractible in the marked moduli space.
+\end{theorem}
+
+The proof has three steps.
+
+\begin{lemma}[mutually local charges give a loop]\label{loop}
+Let $g\in P$ be an element with $\pair v{gv}=0$ whose reduced form in the free product $P=\langle a\rangle*\langle b\rangle$ begins and ends with a non-trivial power of $b$. Then $w=[a,gag^{-1}]$ lies in $K$, and $w\ne1$ in $P$.
+\end{lemma}
+\begin{proof}
+We compute with $\rho$ for a word in $a$ and $b$ that represents $g$. (On $P$ the representation may be defined only up to sign; such a sign cancels in $gag^{-1}$ and in $w$.) By Lemma~\ref{coef}(a), $\phi(gv)=c\pair v{gv}=0$ and $\phi(g^{-1}v)=c\pair v{g^{-1}v}=c\pair{gv}v=0$. By \eqref{shear}, $gag^{-1}(u)=u+\phi(g^{-1}u)\,gv$. So
+\[ a\,gag^{-1}(u)=u+\phi(u)v+\phi(g^{-1}u)gv+\phi(g^{-1}u)\phi(gv)v,\]
+\[ gag^{-1}a\,(u)=u+\phi(u)v+\phi(g^{-1}u)gv+\phi(u)\phi(g^{-1}v)gv.\]
+The last terms vanish, and $\rho(w)=1$. On the other hand $w=a\,g\,a\,g^{-1}\,a^{-1}\,g\,a^{-1}\,g^{-1}$ is, with the reduced forms of $g$ and $g^{-1}$ inserted, a reduced word: powers of $a$ and non-trivial powers of $b$ alternate. By the normal form theorem for free products \cite{LySch} it is not 1.
+\end{proof}
+
+\begin{lemma}[the seven pairs]\label{cert}
+For the seven elements $g$ of Table~\ref{tab} the hypotheses of Lemma~\ref{loop} hold, with either convention on the sign and also with $n$ replaced by $0$. Moreover $gv\ne\pm v$.
+\end{lemma}
+\begin{proof}
+The powers of $b$ in the seven words are not multiples of $n$ (for the fifth family $n$ is 5 or 10, and the powers are $-1,2,-1$). So the words are reduced. It remains to see that $\phi(gv)=0$.
+
+From \eqref{shear} we have $\phi(b^ka^jb^lv)=\phi(b^k(b^lv+jc_lv))=c_{k+l}+jc_kc_l$. In the same way
+\[ ab^{-1}v=b^{-1}v+c_{-1}v,\qquad ab^2ab^{-1}v=bv+c_{-1}b^2v+(c_1+c_{-1}c_2)v,\]
+and with $c_{-1}=-c_1$ this gives $\phi(b^{-1}ab^2ab^{-1}v)=c_1^2(c_2-2)$. So the conditions are
+\[ \begin{array}{ll} c_3=0,\quad c_5=0,\quad c_6=0,\quad c_6=0&\text{for the first four families,}\\[2pt]
+c_2=2,\qquad c_8=c_3c_5,\qquad c_3+c_{-1}c_4=0&\text{for the last three.}\end{array}\]
+By Lemma~\ref{coef}(b) the numbers $c_k$ are the coefficients of these power series:
+\begin{center}\small
+\begin{tabular}{@{}lll@{}}
+\toprule
+family & $\sum c_kt^k=(1-t)^4/q(t)$ up to the constant term & condition\\
+\midrule
+$X_6$ & $(1-t)^4(1-t^2)/(1-t^6)=1-4t+5t^2+0\,t^3-5t^4+\cdots$ & $c_3=0$\\
+$X_{6,6}$ & $(1-t)^4(1+t)^2/(1+t^3)^2=1-2t-t^2+2t^3+3t^4+0\,t^5-4t^6-\cdots$ & $c_5=0$\\
+$X_{4,6}$ & $1-3t+t^2+4t^3-t^4-5t^5+0\,t^6+5t^7+\cdots$ & $c_6=0$\\
+$X_{3,4}$ & $1-5t+9t^2-4t^3-9t^4+13t^5+0\,t^6-13t^7+\cdots$ & $c_6=0$\\
+$X_{10}$ & $(1-t)^4(1+t)/(1+t^5)=1-3t+2t^2+2t^3-\cdots$ & $c_2=2$\\
+$X_{4,4}$ & $1-4t+4t^2+4t^3-8t^4-4t^5+12t^6+4t^7-16t^8-4t^9+\cdots$ & $-16=4\cdot(-4)$\\
+$X_{3,3}$ & $(1-t)^6/(1-t^3)^2=1-6t+15t^2-18t^3+3t^4+\cdots$ & $-18+6\cdot3=0$\\
+\bottomrule
+\end{tabular}
+\end{center}
+All of them can be expanded by hand. If $gv=\pm v$, then $\phi(b^jgv)=\pm c_j$ for all $j$. For $j=1$ the left side is $-5,-4,5,-13,3,-36,3$ and $c_1$ is $-4,-2,-3,-5,-3,-4,-6$. This excludes all cases except $gv=-v$ for $X_{10}$. There $gv=v+3bv+3b^{-1}v$, so $\phi(b^2gv)=c_2+3c_3+3c_1=-1$ is not $-c_2=-2$.
+\end{proof}
+
+\noindent\emph{Example.} For $X_6$ the lemma can be seen directly. Here $v=-4x^2+5x-4$, and with $x^4=-x^2-1$, $x^5=-x^3-x$ one gets $b^3v=-4x^5+5x^4-4x^3=-5x^2+4x-5$, without a term $x^3$.
+
+\begin{proof}[Proof of Theorem~\ref{main}]
+If the third point is not filled in, the group in question is $K^\circ\subset F$, and we put $n=0$ and $P=F$ in what follows. By Lemmas~\ref{loop} and \ref{cert}, $w$ is a non-trivial element of $K$.
+
+\emph{$K$ is free.} The matrix $\re(a)$ has infinite order, since $a^k(u)=u+k\phi(u)v$. The map $\re$ is injective on $\langle b\rangle$ by definition of $n$. So the normal subgroup $K$ meets all conjugates of $\langle a\rangle$ and $\langle b\rangle$ only in 1. By Kurosh's subgroup theorem \cite{LySch}, $K$ is free.
+
+\emph{The rank is infinite.} Let $P_0$ be the kernel of $P\to\Z_n$, $a\mapsto0$, $b\mapsto1$, and $P_0=P$ if $n=0$. This is a free group, of rank $n$ or $2$, of finite index in $P$, and it contains $a$. The group $K_0=K\cap P_0$ is normal in $P_0$ and has finite index in $K$. As $K$ is free and not trivial, $K_0$ is not trivial. If $K$ had finite rank, $K_0$ would be finitely generated. A non-trivial finitely generated normal subgroup of a free group has finite index \cite{LySch}. Then $\re(P_0)\cong P_0/K_0$ would be finite, but $\re(a)$ has infinite order. So $K$ has infinite rank.
+
+The rest is Lemma~\ref{pi1} and \eqref{open}.
+\end{proof}
+
+\begin{remark}[a second proof that $K\ne1$]\label{second}
+By \cite{SV,S} the groups $\rho(F)$ of the seven families have finite index in $\Sp(4,\Z)$. Such a group contains $\Z^2$. The group $P$ has a free subgroup of finite index, so it does not contain $\Z^2$. Hence $\re$ is not injective. Both ingredients are printed in \cite{D}: the finite index in Table~2, and the comparison of dimensions of the groups in footnote~15, where it is used in the other direction, for the other seven families. The explicit loops show where the holes are.
+\end{remark}
+\begin{remark}
+The first homology group $H_1(\Mh,\Z)$ is free abelian of infinite rank. So homology already sees the holes.
+\end{remark}
+
+The marked space of \cite{RV} does not contain the singular points. The conifold points have finite distance in the Weil--Petersson metric, so one can ask whether the holes disappear when these points are added. They do not.
+\begin{prop}[adding the conifold points]\label{conifold}
+If all points of $\Mh$ over the conifold point are added, the fundamental group does not change.
+\end{prop}
+\begin{proof}
+Over a small punctured disc round the conifold point, each component of $\Mh$ is a half-plane $H_i$, the universal covering of the punctured disc, because $\re(a)$ has infinite order. The completion adds one point $p_i$ to each $H_i$. The set $H_i\cup\{p_i\}$ is contractible: shrink the distance from $p_i$. Its intersection with $\Mh$ is $H_i$, also contractible. By van Kampen's theorem $\pi_1$ is unchanged.
+\end{proof}
+For the seven families, the large complex structure point, and the third point if its monodromy is infinite, are at infinite distance.
+
+\begin{remark}[a smaller moduli space]
+Suppose that the physical moduli space is a quotient of $\M$ by a finite group, that the charge lattices descend to it, and that the period map on the universal orbifold covering $U$ of $\M$ is an immersion (for $X_{10}$ this needs $n=5$ at the third point, that is, bases up to sign). Then the conclusion is the same. The marked space is $U/K'$ with $K'\supset K$ of finite index. If $k\in K'$ fixes a point $u$, then $\Phi(kx)=\Phi(x)$ for the period map $\Phi$ gives $dk=1$ at $u$ and so $k=1$. So $K'$ acts freely, $\pi_1=K'$, and $K'$ is not finitely generated, since $K$ is not. The three special points of $\M$ are of different kinds, so we do not expect such a quotient.
+\end{remark}
+
+\section{The other seven families, and a criterion}\label{other}
+\begin{theorem}\label{thin}
+Take markings to be bases of $H^3(X_z,\Z)/\tors$ up to sign, and let the third point be filled in if its monodromy is finite, as in the Hodge metric completion.
+
+{\rm(a)} For the seven families of the 14 that are not in Table~\ref{tab}, the marked moduli space is homeomorphic to a disc.
+
+{\rm(b)} For each of the 14 families, the marked moduli space is contractible if and only if no two conifold charges $u\ne\pm u'$ are mutually local.
+\end{theorem}
+\begin{proof}
+(a) Brav and Thomas \cite[Theorem~1]{BT} prove for these families that the group $\Gamma=\rho(F)$ is the free product of $\langle\rho(a)\rangle$ and $\langle\rho(b)\rangle$, or that some power of $\rho(b)$ is $-1$ and $\Gamma$ is the free product of $\langle\rho(a),-1\rangle$ and $\langle\rho(b)\rangle$ amalgamated over $\{\pm1\}$. (Their generators are $\rho(b)$ and $\rho(bab^{-1})$; conjugation by $b$ gives ours.) In the first case $\Gamma$ has trivial centre, so $-1\notin\Gamma$. In both cases $\re(F)=\Gamma/(\Gamma\cap\{\pm1\})$ is the free product of $\langle\re(a)\rangle\cong\Z$ and $\langle\re(b)\rangle$. So $\re:P\to\re(F)$ is an isomorphism, and $K=1$. Apply Lemma~\ref{pi1}.
+
+(b) For the families of Table~\ref{tab} the space is not contractible, and $v,gv$ is a pair as described (Lemma~\ref{cert}). For the other families it is contractible, and we have to show that there is no such pair. We may take $u=v$ and $u'=gv$ with $g\in P$. If $\pair v{gv}=0$, the computation in Lemma~\ref{loop} shows that $\re(a)$ and $\re(gag^{-1})$ commute. Since $K=1$, $a$ and $gag^{-1}$ commute in $P=\langle a\rangle*\langle b\rangle$. This forces $g\in\langle a\rangle$, so $gv=\pm v$.
+\end{proof}
+
+\begin{remark}[the conventions matter]
+The hypotheses in Theorem~\ref{thin} cannot be dropped. (i) If a third point with finite monodromy is not filled in, the fundamental group is $K^\circ$, which contains $b^n$. It is again free of infinite rank, by the proof of Theorem~\ref{main}, also for the mirror quintic. The authors of \cite{D} write the moduli space as $\PP^1\sm\{0,1,\infty\}$; the statement about the first seven families does not depend on this choice, the statement about the other seven does. (ii) If $m$ and $-m$ are different markings, the families $(\frac18,\frac38,\frac58,\frac78)$ and $(\frac1{12},\frac5{12},\frac7{12},\frac{11}{12})$ have $K\ne1$, because $[a,b^{n/2}]$ is in $K$ if $\rho(b^{n/2})=-1$. (iii) We do not discuss whether the point that is filled in is an ordinary vacuum. For $(\frac1{12},\frac5{12},\frac7{12},\frac{11}{12})$ there is reason to doubt it: see the remark at the end of Section~\ref{branes}.
+\end{remark}
+
+\begin{remark}
+The split into seven and seven families appears also in work of Filip \cite{F}. For families that satisfy a condition on the second fundamental form, among the 14 exactly those of Theorem~\ref{thin}(a), he proves a strong Torelli theorem: a map defined by the Hodge filtration is injective on the universal cover, and also after division by the monodromy group. This is the nearest earlier result to Theorem~\ref{thin} that we know. We have read only the introduction of \cite{F}.
+\end{remark}
+
+\begin{remark}[quintic hypersurfaces]
+There is an analogue with many parameters. Let $U$ be the space of all smooth quintic hypersurfaces in $\PP^4$. By Carlson and Toledo \cite[Theorem~1.2]{CT} the kernel of the monodromy representation of $\pi_1(U)$ on $H^3$ is large, and it contains a free group of rank 2. The moduli space of smooth quintics is $U/PGL_5$. Passing to it divides the kernel by the image of $\pi_1(PGL_5)=\Z_5$, a finite group, and the free group survives. So the space of smooth quintics marked by $H^3$ has a non-trivial orbifold fundamental group and is not contractible either. We claim nothing about the full complex structure moduli space of the quintic, because it could contain smooth deformations that are not quintic hypersurfaces.
+\end{remark}
+
+\section{Marking all charges in cohomology}\label{even}
+The lattice $H^3(X,\Z)/\tors$ contains the electric and magnetic charges. Strings and instantons can carry charges in the even cohomology, and there can be torsion charges. They do not remove the holes.
+
+\begin{prop}\label{all}
+Assume that the family $X_z$ is projective, at least after a finite covering of the base. Take markings to be systems of generators of the whole group $H^*(X_z,\Z)$, compatible with the degree, torsion included. For the seven families of Table~\ref{tab} the fundamental group of the marked moduli space is again free of infinite rank, with or without points of finite monodromy filled in.
+\end{prop}
+\begin{proof}
+\emph{The monodromy on the even cohomology is finite.} After a finite covering there is an ample class $\kappa\in H^2(X_z,\Z)$ that is invariant. Since $h^{2,0}=0$, $H^2(X_z,\mathbb R)$ consists of classes of type $(1,1)$. By the Hodge index theorem the form $\beta(x,y)=\int x\,y\,\kappa$ is negative definite on the orthogonal complement of $\kappa$. The monodromy fixes $\kappa$ and preserves $\beta$ and the lattice $H^2(X_z,\Z)/\tors$. So it acts on a definite lattice, and a group of isometries of a definite lattice is finite. This holds for a subgroup of finite index in $F$, hence for $F$. $H^4$ modulo torsion is dual to $H^2$. On $H^0$ and $H^6$ the monodromy is trivial, and $H^1$ and $H^5$ are torsion.
+
+\emph{A power of $w$ acts trivially.} The loop $w$ is trivial on $H^3/\tors$. By what we have shown and because the torsion group is finite, some power of $w$ is trivial on $H^*/\tors$ and on $\tors$. The automorphisms of $H^*(X_z,\Z)$ that are trivial on both form the finite group $\Hom(H^*/\tors,\tors)$. So $w^m$ acts trivially on $H^*(X_z,\Z)$ for some $m\ge1$.
+
+\emph{End of the proof.} Now repeat the proof of Theorem~\ref{main} with the action on $H^*(X_z,\Z)$ in place of $\re$. Let $n'$ be the order of $b$ in this action, or $0$; it is a multiple of $n$, and there is a map $\langle a,b\mid b^{n'}\rangle\to P$. It sends $w^m$ to a non-trivial element, because $K$ is free and $w\ne1$. So the new kernel is not trivial. The proof uses only this and the fact that $a$ has infinite order.
+\end{proof}
+The same proof works for the K-theory groups $K^*(X_z)$, in which D-brane charges take their values: they are finitely generated, and rationally they are the cohomology.
+
+\section{The category of D-branes sees the explicit loops}\label{branes}
+Let $Y$ be the smooth complete intersection in Table~\ref{tab}, and $D=D^b(Y)$ its derived category of coherent sheaves. Homological mirror symmetry \cite{Ko} predicts that monodromy acts on the branes of $X$ as autoequivalences of $D$: the conifold loop as the spherical twist
+\[ \T(E)=\mathrm{cone}\big(\RHom(\OO_Y,E)\otimes\OO_Y\to E\big), \]
+and the loop round the large complex structure point as the tensor product $\LL=\OO_Y(1)\otimes{}$, up to conjugation \cite{Ho,As,ES}. We do not prove this and do not use it. The theorem is a statement about $D$. Let $F$ act on $D$, up to isomorphism of functors, by
+\begin{equation}\label{actD} a\mapsto\T,\qquad b\mapsto\T\LL. \end{equation}
+
+\begin{theorem}\label{cat}
+For each of the seven families of Table~\ref{tab}, the autoequivalence of $D^b(Y)$ given by the loop $w$ of \eqref{w} acts as the identity on the even rational cohomology of $Y$, and hence on all brane charges in $\Knum(Y)$, but it is not isomorphic to the identity functor or to any shift $[s]$.
+\end{theorem}
+
+Write $\Hom^*(E,E')=\bigoplus_i\Hom(E,E'[i])$, and $\dim$ for its total dimension. An object $E$ is \emph{spherical} if $\Hom^*(E,E)=\C\oplus\C[-3]$; then $\T_E$ is an autoequivalence \cite{ST}, $\T_E(E)=E[-2]$, and $G\,\T_E\,G^{-1}=\T_{G(E)}$ for every autoequivalence $G$. The line bundle $\OO=\OO_Y$ is spherical, and $\T=\T_\OO$.
+
+\subsection{The action on charges is \texorpdfstring{$\rho$}{rho}}
+On the even cohomology, which here has the basis $1,h,h^2,h^3$, we have $\T(x)=x-\chi(\OO,x)[\OO]$, and $\LL$ is multiplication by $e^h$, which is unipotent. Let $R=\bigoplus_kR_k$, $R_k=H^0(Y,\OO(k))$, be the homogeneous coordinate ring of $Y$, and let $w_i$ and $d_j$ be the weights and the degrees of $Y$. For $k\ge1$ the higher cohomology of $\OO(k)$ vanishes, so $\chi(\OO,\OO(k))=\dim R_k$. Therefore
+\[ \det(x-\T\LL)=\det(x-\LL)\Big(1+\sum_{k\ge1}\chi(\OO,\OO(k))x^{-k}\Big)=(x-1)^4\,H(1/x), \]
+where $H$ is the Hilbert series
+\[ H(t)=\sum_{k\ge0}\dim R_k\,t^k=\frac{\prod_j(1-t^{d_j})}{\prod_i(1-t^{w_i})}. \]
+From Table~\ref{tab} one reads off
+\begin{equation}\label{hilb} H(t)=\frac{q(t)}{(1-t)^4}. \end{equation}
+So $\det(x-\T\LL)=x^4q(1/x)=q(x)$. The operators $\T\LL\T^{-1}$ and $\T\LL$ have characteristic polynomials $f$ and $q$, without common roots, and $(\T\LL\T^{-1})^{-1}\T\LL=\T$ differs from 1 by an operator of rank one. By Levelt's theorem the representation \eqref{actD} on the even cohomology is isomorphic over $\C$ to $\rho$ in \eqref{rho}. The class $[\OO]$ corresponds to a multiple of $v$. By Theorem~\ref{main}, $w$ acts as the identity, and by Lemma~\ref{cert}, $[g\OO]\ne\pm[\OO]$ for the $g$ in the table.
+
+\subsection{Commuting twists}
+\begin{lemma}\label{commute}
+Let $E,E'$ be spherical objects of $D$ with $[E]\ne\pm[E']$ in $\Knum(Y)$. If $\T_E\T_{E'}\cong\T_{E'}\T_E[s]$ with $s$ even, then $\Hom^*(E,E')=0$.
+\end{lemma}
+\begin{proof}
+Let $N=\dim\Hom^*(E,E')=\dim\Hom^*(E',E)$ (Serre duality), and suppose first that $s\ne2$. Put $G=\T_{E'}(E)$, a spherical object. Then $\T_E(G)\cong\T_{E'}\T_E(E)[s]=G[s-2]$. So there is a triangle
+\[ \RHom(E,G)\otimes E\to G\to G[s-2]. \]
+The second map lies in $\Hom^{s-2}(G,G)$. This is zero, since $s-2$ is even and not 0. So $\RHom(E,G)\otimes E\cong G\oplus G[s-3]$. The left side is a sum of shifts of the indecomposable object $E$. By the Krull--Schmidt property of $D$, $G\cong E[t]$ for some $t$. Hence there is a triangle
+\begin{equation}\label{tri} \RHom(E',E)\otimes E'\to E\to E[t]. \end{equation}
+Consider its second map $\eta\in\Hom^t(E,E)$.
+
+If $\eta=0$, then $\RHom(E',E)\otimes E'\cong E\oplus E[t-1]$, so $E\cong E'[r]$ for some $r$, and $[E]=\pm[E']$. This is excluded.
+
+If $\eta\ne0$ and $t=0$, then $\eta$ is an isomorphism, so $\RHom(E',E)\otimes E'=0$ and $N=0$.
+
+The only other possibility is $\eta\ne0$ and $t=3$. Apply $\RHom(E,\cdot)$ to \eqref{tri}. The map $\Hom^*(E,E)\to\Hom^*(E,E)[3]$ given by $\eta$ sends the identity to $\eta$ and $\eta$ to $\eta^2=0$. It has rank 1, so its cone has total dimension $2+2-2=2$. But the first term of the triangle gives $N^2$. So $N^2=2$, which is impossible.
+
+If $s=2$, exchange $E$ and $E'$: then $\T_{E'}\T_E\cong\T_E\T_{E'}[-2]$, and the first case applies.
+\end{proof}
+
+Let $g$ be as in Table~\ref{tab}, and write $g$ also for its image in the autoequivalences of $D$. Then $w$ acts as $\T_\OO\T_{g\OO}\T_\OO^{-1}\T_{g\OO}^{-1}$. Suppose that this is isomorphic to $[s]$. On $\Knum(Y)$ a shift $[s]$ acts as $(-1)^s$, and $w$ acts as 1, so $s$ is even. Lemma~\ref{commute} gives $\Hom^*(\OO,g\OO)=0$. So Theorem~\ref{cat} follows if
+\[ N=\dim\Hom^*(\OO,g\OO)>0. \]
+
+\subsection{Open strings between \texorpdfstring{$\OO$ and $(\T\LL)^k\OO$}{O and its images}}
+\begin{prop}\label{tor}
+Let $F_k=(\T\LL)^k\OO$. For $k\ge1$ and all $i$
+\[ \Hom^i(\OO,F_k)\cong\Tor^R_{3-i}(\C,\C)_k. \]
+The total dimension $N_k$ is the coefficient of $t^k$ in $\prod_i(1+t^{w_i})/\prod_j(1-t^{d_j})$. The number with signs is $\chi(\OO,F_k)=-c_k$, with $c_k$ from Lemma~\ref{coef}.
+\end{prop}
+\begin{proof}
+We claim that $F_k$ is the complex with the term
+\[ \bigoplus_{i_1+\dots+i_s+j=k}R_{i_1}\otimes\cdots\otimes R_{i_s}\otimes\OO(j),\qquad i_1,\dots,i_s\ge1,\ j\ge0, \]
+in degree $-s$, and with the differential of the bar complex: the alternating sum of the products of neighbouring factors. This holds for $F_0=\OO$. If it holds for $F_k$, then $F_k(1)$ consists of sheaves $\OO(j+1)$ with $j+1\ge1$, whose higher cohomology vanishes. So $\RG(F_k(1))$ is the complex of global sections, and $\T(F_k(1))$ is the cone of the evaluation map $\Gamma(F_k(1))\otimes\OO\to F_k(1)$. Its new terms are $R_{i_1}\otimes\cdots\otimes R_{i_s}\otimes R_{j+1}\otimes\OO$ in degree $-s-1$, which are exactly the terms with $j=0$ for $F_{k+1}$.
+
+Since $\T^{-1}\OO=\OO[2]$ and $F_k=\T(F_{k-1}(1))$, we have $\Hom^i(\OO,F_k)=\Hom^{i-2}(\OO,F_{k-1}(1))$. This is the cohomology in degree $i-2$ of the complex with the term $\bigoplus R_{i_1}\otimes\cdots\otimes R_{i_s}\otimes R_{j+1}$ in degree $-s$, where the indices add up to $k$. It is the part of degree $k$ of the reduced bar complex of $R$, with $s+1$ factors in degree $-s$. Its cohomology in degree $-s$ is $\Tor^R_{s+1}(\C,\C)_k$, and $s=2-i$.
+
+$R$ is a complete intersection, and its equations have no linear terms. By Tate \cite{Ta},
+\[ \sum_{p,k}\dim\Tor^R_p(\C,\C)_k\,\sigma^pt^k=\frac{\prod_i(1+\sigma t^{w_i})}{\prod_j(1-\sigma^2t^{d_j})}. \]
+Put $\sigma=1$ for $N_k$. For $\sigma=-1$ we get $1/H(t)=(1-t)^4/q(t)$ by \eqref{hilb}, so $\chi(\OO,F_k)=\sum_i(-1)^i\dim\Tor^R_{3-i}(\C,\C)_k=-c_k$.
+\end{proof}
+
+So the charges see the coefficients of $\prod(1-t^{w_i})/\prod(1-t^{d_j})$, and the category sees those of $\prod(1+t^{w_i})/\prod(1-t^{d_j})$. The first can vanish by cancellation. In the second all terms are non-negative. For the first four rows of Table~\ref{tab}, $g$ is a power of $b$, and
+\[ N_3(X_6)=8,\qquad N_5(X_{6,6})=8,\qquad N_6(X_{4,6})=16,\qquad N_6(X_{3,4})=32. \]
+For example, let $V=R_1$ for $X_6\subset\PP(1^4,2)$, and let $y$ be the variable of weight 2. Then $\Hom^0(\OO,F_3)\cong\Lambda^3V$ and $\Hom^1(\OO,F_3)\cong V\otimes y$. Both have dimension 4. The index is $4-4=0$, and there are eight open string states.
+
+\subsection{The last three families}
+\emph{$X_{3,3}$, $g=b^{-1}ab^4$.} We have $\Hom^*(\OO,b^{-1}\T F_4)=\Hom^*(F_1,\T F_4)$. The triangle $\RHom(\OO,F_4)\otimes\OO\to F_4\to\T F_4$ gives the triangle
+\[ \RHom(\OO,F_4)\otimes\RHom(F_1,\OO)\to\RHom(F_1,F_4)\to\RHom(F_1,\T F_4). \]
+The first two terms have dimensions $N_4N_1=27\cdot6$ and $N_3=22$. So $N\ge162-22=140$.
+
+\emph{$X_{4,4}$, $g=b^3a^{-1}b^5$.} We have $\Hom^*(\OO,b^3\T^{-1}F_5)=\Hom^*(\T F_{-3},F_5)$ with $F_{-3}=b^{-3}\OO$. In the same way there is a triangle with the third term $\RHom(\OO,F_{-3})^*\otimes\RHom(\OO,F_5)$, of dimension $N_3N_5=12\cdot20$, and the middle term $\RHom(F_{-3},F_5)$, of dimension $N_8=32$. So $N\ge240-32=208$.
+
+\emph{$X_{10}$, $g=b^{-1}ab^2ab^{-1}$.} Here $V=R_1$ has dimension 3, and $R_2=S^2V\oplus\C y$ has dimension 7. First, $b^{-1}\OO=\LL^{-1}\T^{-1}\OO=\OO(-1)[2]$. Put $E_1=\T(\OO(-1))$ and $E_2=\T(E_1(1))$. Then $g\OO=\LL^{-1}\T(E_2(1))[2]$, and up to a shift
+\[ \Hom^*(\OO,g\OO)=\Hom^*(\OO(1),\T(E_2(1))). \]
+\begin{itemize}\itemsep0pt
+\item $\RG(\OO(-1))=V^*[-3]$, so $E_1(1)$ is the cone of a map $V^*\otimes\OO(1)[-3]\to\OO$. On cohomology it is the Serre pairing $V^*\otimes V\to H^3(\OO)=\C$, which is surjective. So $\RG(E_1(1))=\C\oplus\mathfrak{sl}(V)[-2]$, of dimension 9.
+\item $\RG(E_2)=\RHom(\T^{-1}\OO,E_1(1))=\RG(E_1(1))[-2]$, of dimension 9.
+\item $\RG(E_2(1))$ is the cone of $\RG(E_1(1))\otimes V\to\RG(E_1(2))$. Here $\RG(E_1(2))=V\oplus(V^*\otimes R_2)[-2]$. In degree 0 the map is an isomorphism $V\to V$. In degree 2 it is the multiplication $\mathfrak{sl}(V)\otimes V\subset V^*\otimes V\otimes V\to V^*\otimes R_2$. Its kernel consists of the elements of $V^*\otimes\Lambda^2V$ with contraction 0, of dimension $9-3=6$. Its rank is $24-6=18$, and its cokernel has dimension $21-18=3$. So $\RG(E_2(1))$ has dimension 9.
+\item Apply $\RHom(\OO(1),\cdot)$ to the triangle $\RG(E_2(1))\otimes\OO\to E_2(1)\to\T(E_2(1))$. The first and second terms have dimensions $9\cdot3$ and $\dim\RG(E_2)=9$. So $N\ge27-9=18$.
+\end{itemize}
+This completes the proof of Theorem~\ref{cat}.\qed
+
+\begin{remark}[full turns round the third point]
+For $X_{4,6}$ and $X_{3,4}$ we have $b^{12}=1$ on the charges. But $N_{12}=32$ and $64$, and a shift would give 2. So $(\T\LL)^{12}$ is not a shift, and for these families only $F$, not $P$, acts on $D^b(Y)$ up to shifts by \eqref{actD}. For $X_{2,12}\subset\PP(1^4,4,6)$, one of the families of Theorem~\ref{thin}(a), $b^{12}=1$ and $N_{12}=32$ too. For hypersurfaces $(\T\LL)^d=[2]$ is known (see \cite{BT} for the quintic), in agreement with $N_6(X_6)=N_{10}(X_{10})=N_5(X_5)=2$. This suggests that for $X_{4,6}$, $X_{3,4}$ and $X_{2,12}$ the third point is not an ordinary orbifold point; compare the pseudo-hybrid points of Aspinwall and Plesser \cite{AP}. We have not studied this question.
+\end{remark}
+
+\section{What this means for the conjecture}\label{conj}
+\subsection{Duality groups}
+Equation (2.5) of \cite{D} rephrases the conjecture for duality groups: $\pi_1^{\orb}(\M)\simeq\Gamma'$, where $\Gamma'$ is possibly a quotient of the full duality group. For our families one can test it without a discussion of markings.
+
+\begin{prop}\label{T}
+Let $\Gamma$ be a subgroup of finite index in $\Sp(4,\Z)$. No quotient of $\Gamma$ is isomorphic to $\Z*\Z_n$, $n\ge1$, or to $\Z*\Z$.
+\end{prop}
+\begin{proof}
+$\Sp(4,\Z)$ is a lattice in $\Sp(4,\mathbb R)$ and has Kazhdan's property (T). This property passes to subgroups of finite index and to quotients, and it implies that the abelianisation is finite \cite{BHV}. But $\Z*\Z_n$ and $\Z*\Z$ have the quotient $\Z$ ($a\mapsto1$, $b\mapsto0$).
+\end{proof}
+For the seven families of Table~\ref{tab} the groups in Table~2 of \cite{D} have finite index in $\Sp(4,\Z)$. So (2.5) does not hold with the duality group taken to be this group. It can hold if the duality group is larger, for example if it is $P$ itself, which is an extension of the group in the table by $K$.
+
+\subsection{The alternative}
+Let $\mathcal S$ be a set of observables that contains the charges and on which loops of vacua act, and let $K_{\mathcal S}\subset K$ be the kernel of this action on $P$. The space marked by $\mathcal S$ is contractible if and only if $K_{\mathcal S}=1$. For the seven families $K$ is free of infinite rank. So either the marking is by charges, and the marked moduli space is not contractible; or the marking contains further observables on which $K$ acts faithfully.
+
+\emph{What cannot help.} Any function of the vacuum $z$ and of charge vectors in $H^3(X_z,\Z)$ takes its old value after a loop in $K$. This applies to central charges, masses of BPS states, BPS indices $\Omega(\gamma;z)$, couplings and attractor points. Such quantities are functions on spaces built from the charge lattices, and these lattices return to themselves.
+
+\emph{What could help.}
+(a) \emph{D-branes as objects of a category.} By Theorem~\ref{cat} the category sees the explicit loops $w$. With this marking the conjecture becomes the question whether $F$, or a suitable quotient, acts faithfully on $D^b(Y)$ up to shifts. For the quintic this follows from Theorem~2 of Brav and Thomas \cite{BT}. For the seven families of Table~\ref{tab} it is open, as far as we know.
+(b) \emph{Duality vortices}, with the action of $\pi_1^{\orb}(\M)$ on itself by conjugation, as \cite{D} proposes for hypermultiplets (equations (3.22) and (3.23) there). The centre of $P$ is trivial, so this action is faithful, and with this marking the conjecture is true for all these families. But then the labels are the loops themselves, and the marked space is the universal cover from the start.
+
+Which observables the authors have in mind for these vector multiplet examples is a question for them.
+
+\subsection{A question about the Hodge completion}\label{ls}
+Section~4 of \cite{RV} relies on Liu and Shen \cite{LS}. They consider coverings $\mathcal Z_m$ of the moduli space (level $m$ structures, $m\ge3$), the Hodge completion of $\mathcal Z_m$, and its universal cover $\mathcal T^H$. They state that the extended period map is injective on the simply connected space $\mathcal T^H$ (Theorem~0.1, Theorem~3.10 with Corollary~3.12, and Theorem~4.2 there). For the seven families of Table~\ref{tab} the loop $w$ acts trivially on $H^3$, so the extended period map takes the same value at $x$ and at $w\cdot x$. By their Lemma~1.7 the completion adds only points with trivial monodromy, so we expect that $w$ is still a non-trivial loop there, and that $x\ne w\cdot x$. We could not reconcile this with Theorem~3.10 of \cite{LS}, and we would be grateful to know which hypothesis excludes these families. Nothing in this paper depends on the answer: Theorem~\ref{main} uses only the monodromy matrices and free products.
+
+\section{Earlier work and credit}\label{credit}
+\emph{Families and groups.} The 14 families are due to many authors; Doran and Morgan \cite{DM} classified the integral variations of Hodge structure of this kind over the sphere with three points removed. The description \eqref{rho} is due to Levelt \cite{L}; the standard reference is Beukers and Heckman \cite{BH}. That the seven groups have finite index in $\Sp(4,\Z)$ was proved by Singh and Venkataramana \cite{SV} for $X_{6,6}$, $X_{4,6}$ and $X_{10}$, and by Singh \cite{S} for the other four. Hofmann and van Straten \cite{HS} computed indices. That the other seven groups are free or amalgamated products was proved by Brav and Thomas \cite{BT}.
+
+\emph{Relations.} That non-trivial relations exist in all seven groups follows from \cite{SV,S}, see Remark~\ref{second}. Explicit ones were known. Table~1 of \cite{BT} lists an additional relation for five of the seven groups. In their notation it is $(R^3T)^2(R^3T^{-1})^2$ for $X_6$ and $(R^6T)^2(R^6T^{-1})^2$ for $X_{4,6}$ and $X_{3,4}$. With $R^6=1$ and $R^{12}=1$ these are our words $w$ for these three families, up to conjugation. For $X_{6,6}$ and $X_{10}$ their relations are $(RT)^8$ and $(R^2T)^{12}$, different from ours. Singh and Venkataramana \cite[Section~2]{SV} give relations $[E,[E,F]]=1$ for $X_{6,6}$, $X_{4,6}$ and $X_{10}$. For $X_{4,4}$ and $X_{3,3}$ the table in \cite{BT} has question marks; the words in our Table~\ref{tab} are, as far as we know, the first explicit ones. We used the arXiv version of \cite{BT} and have not compared the table with the journal version.
+
+\emph{Kernels.} Carlson and Toledo \cite{CT} studied kernels of monodromy representations for families of hypersurfaces. Filip \cite{F} proved a strong Torelli theorem for the other seven families. Theorem~\ref{cat} uses the twists of Seidel and Thomas \cite{ST}, and it is in the spirit of Theorem~2 of \cite{BT}, which describes the group generated by $\T$ and $\LL$ for the quintic.
+
+\emph{What is new, as far as we know:} the consequence for marked moduli spaces (Theorem~\ref{main}, Propositions~\ref{all} and \ref{T}), the criterion in Theorem~\ref{thin}(b), the words for $X_{4,4}$ and $X_{3,3}$, and Theorem~\ref{cat}. A specialist can read off from \cite{SV,S} that the representation is not injective. On 23 December 2026 we went through the titles of the papers that cite \cite{RV} and \cite{D}, searched the text of those that looked relevant, and found none that draws the consequence. If you know an earlier source, please tell us and it will be credited.
+
+\section{What is not proved}\label{limits}
+\begin{itemize}\itemsep1pt
+\item We prove nothing about which observables quantum gravity provides. The conjecture with a larger marking is not refuted.
+\item We do not know whether $\pi_1^{\orb}(\M)$, or the free group $F$, acts faithfully on $D^b(Y)$ up to shifts for the seven families. Theorem~\ref{cat} is about seven explicit loops, not about all of $K$.
+\item That monodromy acts on D-branes by \eqref{actD} is a prediction of mirror symmetry, which we do not prove.
+\item The results concern the vector multiplet moduli space of these one-parameter families, not the full moduli space, and not families with more parameters, apart from the remark on quintic hypersurfaces.
+\item For the other seven families Theorem~\ref{thin} says that the space is a disc under the stated conventions. It does not say that the conjecture holds for these vacua, because we do not discuss whether the point that is filled in belongs to the physical moduli space.
+\end{itemize}
+
+\section{Programs}
+All proofs are written out above, and the seven identities can be checked by hand (Lemma~\ref{cert}). Three short programs in exact arithmetic check them again. \texttt{loops\_matrices.py} uses integer matrices built from the exponents. \texttt{loops\_branes.py} was written separately and uses only the numbers $\int_Yh^3$ and $\int_Yc_2h$ and the Riemann--Roch formula. Both confirm that the seven words act as the identity. As a control, a search over short words $g$ finds mutually local pairs in the seven families of Table~\ref{tab} and none in the other seven. \texttt{hom\_dimensions.py} computes the dimensions in Section~\ref{branes}, checks Proposition~\ref{tor} for $X_6$ and $k\le5$ from ranks in the bar complex, and computes the ranks for $X_{10}$. The programs and this text are at \url{https://github.com/arhancanli/quantavane-calabi-yau-loops}.
+
+\section*{Use of AI tools}
+Artificial intelligence was used for assistance in all parts of this work: finding and writing the proofs, the programs, the literature search, the internal checks and the text. The author takes responsibility for the content. This is a preprint. It has not been peer reviewed, and nobody outside the project has checked it.
+
+\begin{thebibliography}{99}\itemsep0pt
+\bibitem{As} P.~S.~Aspinwall, D-branes on Calabi--Yau manifolds, arXiv:hep-th/0403166.
+\bibitem{AP} P.~S.~Aspinwall, M.~R.~Plesser, Decompactifications and massless D-branes in hybrid models, JHEP 07 (2010) 078, arXiv:0909.0252.
+\bibitem{BHV} B.~Bekka, P.~de la Harpe, A.~Valette, Kazhdan's Property (T), Cambridge University Press, 2008.
+\bibitem{BH} F.~Beukers, G.~Heckman, Monodromy for the hypergeometric function ${}_nF_{n-1}$, Invent.\ Math.\ 95 (1989) 325--354.
+\bibitem{BT} C.~Brav, H.~Thomas, Thin monodromy in $\Sp(4)$, Compositio Math.\ 150 (2014) 333--343, arXiv:1210.0523.
+\bibitem{CT} J.~A.~Carlson, D.~Toledo, Discriminant complements and kernels of monodromy representations, arXiv:alg-geom/9708002.
+\bibitem{D} M.~Delgado, D.~van de Heisteeg, S.~Raman, E.~Torres, C.~Vafa, K.~Xu, Finiteness and the emergence of dualities, arXiv:2412.03640.
+\bibitem{DM} C.~F.~Doran, J.~W.~Morgan, Mirror symmetry and integral variations of Hodge structure underlying one parameter families of Calabi--Yau threefolds, arXiv:math/0505272.
+\bibitem{ES} C.~van Enckevort, D.~van Straten, Monodromy calculations of fourth order equations of Calabi--Yau type, arXiv:math/0412539.
+\bibitem{F} S.~Filip, Uniformization of some weight 3 variations of Hodge structure, Anosov representations, and Lyapunov exponents, arXiv:2110.07533.
+\bibitem{HS} J.~Hofmann, D.~van Straten, Some monodromy groups of finite index in $\Sp_4(\Z)$, arXiv:1312.3063.
+\bibitem{Ho} R.~P.~Horja, Hypergeometric functions and mirror symmetry in toric varieties, arXiv:math/9912109.
+\bibitem{Ko} M.~Kontsevich, Homological algebra of mirror symmetry, arXiv:alg-geom/9411018.
+\bibitem{L} A.~H.~M.~Levelt, Hypergeometric functions, thesis, University of Amsterdam, 1961.
+\bibitem{LS} K.~Liu, Y.~Shen, Hodge metric completion of the moduli space of Calabi--Yau manifolds, arXiv:1305.0231 (version~6).
+\bibitem{LySch} R.~C.~Lyndon, P.~E.~Schupp, Combinatorial Group Theory, Springer, 1977.
+\bibitem{RV} S.~Raman, C.~Vafa, Swampland and the geometry of marked moduli spaces, arXiv:2405.11611.
+\bibitem{ST} P.~Seidel, R.~Thomas, Braid group actions on derived categories of coherent sheaves, Duke Math.\ J.\ 108 (2001) 37--108, arXiv:math/0001043.
+\bibitem{S} S.~Singh, Arithmeticity of four hypergeometric monodromy groups associated to Calabi--Yau threefolds, arXiv:1308.4039.
+\bibitem{SV} S.~Singh, T.~N.~Venkataramana, Arithmeticity of certain symplectic hypergeometric groups, Duke Math.\ J.\ 163 (2014) 591--617, arXiv:1208.6460.
+\bibitem{Ta} J.~Tate, Homology of Noetherian rings and local rings, Illinois J.\ Math.\ 1 (1957) 14--27.
+\end{thebibliography}
+\end{document}

@@ -1,0 +1,35 @@
+name: Checks
+on:
+  push:
+    paths: ['programs/**', '.github/workflows/checks.yml']
+  workflow_dispatch:
+permissions:
+  contents: read
+# run_and_check.sh requires the line "RESULT ALL CHECKS PASSED" in the whole output of a program
+# and stops if the program ends with an error or if the word FAILED or VIOLATION occurs.
+jobs:
+  loops:
+    name: Loops and open strings
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    defaults:
+      run:
+        shell: bash
+        working-directory: programs
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Seven identities, integer matrices
+        run: |
+          set -o pipefail
+          ./run_and_check.sh python3 loops_matrices.py
+      - name: Seven identities, Riemann-Roch
+        run: |
+          set -o pipefail
+          ./run_and_check.sh python3 loops_branes.py
+      - name: Dimensions of Hom spaces (Theorem 15)
+        run: |
+          set -o pipefail
+          ./run_and_check.sh python3 hom_dimensions.py
