@@ -1,6 +1,6 @@
 # Loops of Calabi-Yau vacua that no charge detects
 
-**Arhan Canli** (Quantavane). Preprint, version 1.0, 23 December 2026: [`paper/main.pdf`](paper/main.pdf). Not peer reviewed.
+**Arhan Canli** (Quantavane). Preprint, version 1.1, 24 December 2026: [`paper/main.pdf`](paper/main.pdf). Not peer reviewed.
 
 Raman and Vafa ([2405.11611](https://arxiv.org/abs/2405.11611)) conjecture that the marked moduli space of a theory of quantum gravity is contractible: it has no holes. A point of this space is a vacuum together with a choice of names for its observables. For type IIB string theory on a Calabi-Yau threefold X they take the names to be a basis of the charge lattice H³(X,ℤ) modulo torsion. We compute this space for the 14 families with one parameter and hypergeometric periods.
 
